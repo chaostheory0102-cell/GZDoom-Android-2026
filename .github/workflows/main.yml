@@ -10,8 +10,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Build Debug APK
         run: |
           sed -i '/org.gradle.java.home/d' gradle.properties
@@ -22,4 +20,3 @@ jobs:
         with:
           name: GZDoom-Android-2026-APK
           path: doom/build/outputs/apk/debug/*.apk
-
